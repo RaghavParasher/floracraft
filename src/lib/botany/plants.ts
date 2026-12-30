@@ -223,7 +223,7 @@ export const GARDEN_PRESETS: GardenPreset[] = [
     name: "Sunlit Kitchen Polyculture",
     subtitle: "Tomatoes, Basil, Marigolds & Sunflowers in zero-conflict synergy",
     sunExposure: "full",
-    moistureRegime: "medium",
+    moistureRegime: "high",
     cells: [
       "sunflower", "tomato", "basil", "marigold", "sunflower",
       "marigold", "basil", "tomato", "zucchini", "marigold",
@@ -239,21 +239,21 @@ export const GARDEN_PRESETS: GardenPreset[] = [
     moistureRegime: "low",
     cells: [
       "lavender", "rosemary", "lavender", "rosemary", "lavender",
-      "marigold", "lavender", "sunflower", "lavender", "marigold",
-      null, "rosemary", null, "rosemary", null,
+      "rosemary", "lavender", "rosemary", "lavender", "rosemary",
+      null, "lavender", null, "rosemary", null,
       null, null, null, null, null
     ]
   },
   {
     id: "shade-greens",
     name: "Cool Balcony Shade Bed",
-    subtitle: "Partial-sun Spinach, Mint & Strawberries for urban balconies",
+    subtitle: "Partial-sun Spinach & Peppermint guild for urban balconies",
     sunExposure: "partial",
     moistureRegime: "high",
     cells: [
-      null, "spinach", "strawberry", "spinach", null,
-      "mint", "spinach", "marigold", "spinach", null,
-      null, null, "strawberry", null, null,
+      null, "spinach", "mint", "spinach", null,
+      "mint", "spinach", "mint", "spinach", null,
+      null, "spinach", null, "spinach", null,
       null, null, null, null, null
     ]
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   BookOpen,
@@ -26,6 +26,8 @@ import type { GardenEnvironment, PlantId } from "@/lib/botany/types";
 
 type ActiveTab = "studio" | "doctor" | "guide";
 
+const STORAGE_KEY = "floracraft_bed_v1";
+
 export function FloraCraftApp() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("studio");
   const [cells, setCells] = useState<Array<PlantId | null>>(GARDEN_PRESETS[0].cells);
@@ -35,6 +37,32 @@ export function FloraCraftApp() {
   });
   const [selectedBrush, setSelectedBrush] = useState<PlantId | "erase">("basil");
   const [inspectedCellIdx, setInspectedCellIdx] = useState<number | null>(1);
+  const [highlightedCells, setHighlightedCells] = useState<[number, number] | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as {
+        cells?: Array<PlantId | null>;
+        env?: GardenEnvironment;
+      };
+      if (Array.isArray(parsed.cells) && parsed.cells.length === 20 && parsed.env) {
+        setCells(parsed.cells);
+        setEnv(parsed.env);
+      }
+    } catch {
+      // Ignore malformed storage
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ cells, env }));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [cells, env]);
 
   const evaluation = useMemo(() => evaluateGardenBed(cells, env), [cells, env]);
 
@@ -376,7 +404,11 @@ ${
                             : "Empty soil plot"
                         }
                         className={`relative flex aspect-square flex-col items-center justify-center rounded-2xl border-2 transition-all hover:scale-[1.03] ${ringClass} ${
-                          selected ? "ring-2 ring-[#fef3c7]/80" : ""
+                          highlightedCells?.includes(idx)
+                            ? "ring-2 ring-amber-300 scale-[1.04]"
+                            : selected
+                            ? "ring-2 ring-[#fef3c7]/80"
+                            : ""
                         }`}
                       >
                         {plant ? (
@@ -515,7 +547,9 @@ ${
                   {evaluation.conflicts.map((c, idx) => (
                     <div
                       key={`conf-${idx}`}
-                      className="rounded-2xl border border-[#eabaa8] bg-[#fdf1ed] p-3 text-xs text-[#7c3219]"
+                      onMouseEnter={() => setHighlightedCells(c.cells)}
+                      onMouseLeave={() => setHighlightedCells(null)}
+                      className="rounded-2xl border border-[#eabaa8] bg-[#fdf1ed] p-3 text-xs text-[#7c3219] cursor-pointer transition hover:border-[#c46845]"
                     >
                       <div className="font-semibold">{c.pairLabel}</div>
                       <p className="mt-0.5 text-[11px] opacity-90">{c.reason}</p>
@@ -531,7 +565,9 @@ ${
                     evaluation.synergies.map((s, idx) => (
                       <div
                         key={`syn-${idx}`}
-                        className="rounded-2xl border border-[#cce0cf] bg-[#f1f8f2] p-3 text-xs text-[#1c472c]"
+                        onMouseEnter={() => setHighlightedCells(s.cells)}
+                        onMouseLeave={() => setHighlightedCells(null)}
+                        className="rounded-2xl border border-[#cce0cf] bg-[#f1f8f2] p-3 text-xs text-[#1c472c] cursor-pointer transition hover:border-[#2e7d52]"
                       >
                         <div className="flex items-center gap-1.5 font-semibold">
                           <CheckCircle2 className="h-3.5 w-3.5 text-[#2e7d52] shrink-0" />

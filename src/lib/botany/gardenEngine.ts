@@ -110,7 +110,7 @@ export function evaluateGardenBed(
     pollinatorSum += p.pollinatorValue;
     pestSum += p.pestDefenseValue;
 
-    if (cellBonus[idx] < 0 || !waterOk) return "stressed";
+    if (cellBonus[idx] < 0 || !waterOk || !sunOk) return "stressed";
     if (cellBonus[idx] > 0 && sunOk && waterOk) return "thriving";
     return "neutral";
   });
