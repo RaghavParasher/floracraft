@@ -4,20 +4,18 @@
 
 **Interactive Companion Garden Studio, Ecology Simulator & Organic Leaf Doctor**
 
-Built for **CrackleHacks 2026** — *Theme: Plants*
-
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-floracraftt.netlify.app-2E7D52?style=for-the-badge&logo=netlify&logoColor=white)](https://floracraftt.netlify.app/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-RaghavParasher%2Ffloracraft-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RaghavParasher/floracraft)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[**Launch Live Studio**](https://floracraftt.netlify.app/) · [**2:20 Demo Script**](./DEMO_SCRIPT.md) · [**Quick Start**](#quick-start)
+[**Launch Live Studio**](https://floracraftt.netlify.app/) · [**Quick Start**](#quick-start)
 
 </div>
 
 ---
 
-## Purpose, Inspiration & Connection to *Plants*
+## Purpose & Inspiration
 
 Home gardeners, students, and urban balcony growers often lose crops to aphids, root rot, or poor plant pairings—not from lack of effort, but because companion planting rules and microclimate needs are scattered across dense gardening books.
 
@@ -95,7 +93,6 @@ floracraft/
 │       └── types.ts                       # TypeScript interfaces
 ├── tests/
 │   └── floracraft.test.ts                 # 4 automated unit tests
-├── DEMO_SCRIPT.md                         # 2:20 demo video walkthrough script
 ├── netlify.toml                           # Static publish = "out"
 └── next.config.mjs                        # output: "export"
 ```
@@ -104,6 +101,6 @@ floracraft/
 
 <div align="center">
 
-Built for **CrackleHacks 2026** · [Live Studio](https://floracraftt.netlify.app/) · [Source Code](https://github.com/RaghavParasher/floracraft)
+[Live Studio](https://floracraftt.netlify.app/) · [Source Code](https://github.com/RaghavParasher/floracraft)
 
 </div>
